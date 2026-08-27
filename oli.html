@@ -13,9 +13,12 @@
         .yellow-accent { color: #Facc15; } .bg-yellow-accent { background-color: #Facc15; }
         .wa-float { animation: pulse-wa 2s infinite; }
         @keyframes pulse-wa { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
-        .brand-card { transition: all 0.3s ease; cursor: pointer; }
-        .brand-card:hover { transform: translateY(-5px); border-color: #Facc15; background: #1f2937; }
         .view-section { display: none; } .view-section.active { display: block; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        /* CSS buat collapsible detail produk */
+        details summary { list-style: none; cursor: pointer; }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] summary span { transform: rotate(180deg); }
     </style>
 </head>
 <body class="bg-black text-white">
@@ -25,122 +28,255 @@
                 <span class="text-xl md:text-2xl font-bold tracking-tight font-heading"><span class="text-white">FACTORY</span> <span class="yellow-accent">BAN</span></span>
                 <span class="text-[10px] tracking-widest text-gray-400 font-semibold mt-1">KATALOG OLI</span>
             </a>
-            <a href="index.html" class="bg-gray-900 hover:bg-yellow-400 hover:text-black text-white border border-gray-700 px-5 py-2 rounded-full font-bold transition uppercase text-sm">&larr; Kembali ke Beranda</a>
+            <a href="index.html" class="bg-gray-900 hover:bg-yellow-400 hover:text-black text-white border border-gray-700 px-5 py-2 rounded-full font-bold transition uppercase text-sm">&larr; Kembali</a>
         </div>
     </nav>
 
     <header class="bg-gray-900 py-10 border-b-4 border-yellow-400">
         <div class="container mx-auto px-4 text-center">
             <h1 id="page-title" class="text-3xl md:text-5xl font-bold uppercase mb-3">Pilih <span class="yellow-accent">Merk Oli</span></h1>
-            <p id="page-subtitle" class="text-gray-400 max-w-xl mx-auto">Klik salah satu merk di bawah untuk melihat daftar oli, spesifikasi, dan harga.</p>
+            <p id="page-subtitle" class="text-gray-400 max-w-xl mx-auto text-sm md:text-base">Klik salah satu merk di bawah untuk melihat daftar oli, spesifikasi, dan harga.</p>
         </div>
     </header>
 
     <div class="container mx-auto px-4 py-12">
-        <!-- Tampilan Pilih Merk -->
+        
+        <!-- 1. TAMPILAN PILIH MERK -->
         <div id="view-brands" class="view-section active">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-                <div class="brand-card bg-gray-900 border-2 border-gray-700 rounded-xl p-8 text-center" onclick="showBrand('Castrol')">
-                    <div class="text-6xl mb-4">🛢️</div>
-                    <h2 class="text-2xl font-bold uppercase text-white mb-2">CASTROL</h2>
-                    <span class="bg-yellow-400 text-black px-3 py-1 rounded-full text-xs font-bold uppercase">Authorized</span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 max-w-4xl mx-auto">
+                
+                <div class="flex flex-col items-center cursor-pointer group" onclick="showCategories('Castrol')">
+                    <div class="w-40 h-40 border border-gray-700 rounded-2xl overflow-hidden bg-[#111827] mb-3 group-hover:border-yellow-400 transition-all">
+                        <img src="logo-castrol.png" alt="Castrol" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
+                    </div>
+                    <span class="bg-yellow-400 text-black px-3 py-1 rounded-full text-[10px] font-bold uppercase">Authorized</span>
                 </div>
-                <div class="brand-card bg-gray-900 border-2 border-gray-700 rounded-xl p-8 text-center" onclick="showBrand('Shell')">
-                    <div class="text-6xl mb-4">🛢️</div>
-                    <h2 class="text-2xl font-bold uppercase text-white mb-2">SHELL</h2>
-                    <span class="bg-gray-800 text-gray-400 px-3 py-1 rounded-full text-xs font-bold uppercase">Tersedia</span>
+                
+                <div class="flex flex-col items-center cursor-pointer group" onclick="showCategories('Shell')">
+                    <div class="w-40 h-40 border border-gray-700 rounded-2xl overflow-hidden bg-[#111827] mb-3 group-hover:border-yellow-400 transition-all">
+                        <img src="logo-shell.png" alt="Shell" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
+                    </div>
+                    <span class="bg-gray-800 text-gray-400 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Tersedia</span>
                 </div>
-                <div class="brand-card bg-gray-900 border-2 border-gray-700 rounded-xl p-8 text-center" onclick="showBrand('Motul')">
-                    <div class="text-6xl mb-4">🛢️</div>
-                    <h2 class="text-2xl font-bold uppercase text-white mb-2">MOTUL</h2>
-                    <span class="bg-gray-800 text-gray-400 px-3 py-1 rounded-full text-xs font-bold uppercase">Tersedia</span>
-                </div>
-                <div class="brand-card bg-gray-900 border-2 border-gray-700 rounded-xl p-8 text-center" onclick="showBrand('Honda')">
-                    <div class="text-6xl mb-4">🛢️</div>
-                    <h2 class="text-2xl font-bold uppercase text-white mb-2">HONDA</h2>
-                    <span class="bg-gray-800 text-gray-400 px-3 py-1 rounded-full text-xs font-bold uppercase">Tersedia</span>
+                
+                <div class="flex flex-col items-center cursor-pointer group" onclick="showCategories('Motul')">
+                    <div class="w-40 h-40 border border-gray-700 rounded-2xl overflow-hidden bg-[#111827] mb-3 group-hover:border-yellow-400 transition-all">
+                        <img src="logo-motul.png" alt="Motul" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
+                    </div>
+                    <span class="bg-gray-800 text-gray-400 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Tersedia</span>
                 </div>
             </div>
         </div>
 
-        <!-- Tampilan Daftar Oli -->
+        <!-- 2. TAMPILAN PILIH KATEGORI (EDGE, MAGNATEC, dll) -->
+        <div id="view-categories" class="view-section">
+            <div class="max-w-5xl mx-auto mb-8 text-center">
+                <button onclick="showBrands()" class="bg-gray-800 hover:bg-yellow-400 hover:text-black text-white border border-gray-600 px-5 py-2 rounded-full font-bold transition uppercase text-sm mb-4">&larr; Ganti Merk Oli</button>
+                <div id="disclaimer-text" class="hidden bg-yellow-400/10 border border-yellow-400/30 text-yellow-400 text-xs px-4 py-2 rounded-lg mt-4 max-w-2xl mx-auto"></div>
+            </div>
+            <div id="category-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 max-w-5xl mx-auto"></div>
+        </div>
+
+        <!-- 3. TAMPILAN DAFTAR PRODUK -->
         <div id="view-products" class="view-section">
             <div class="max-w-6xl mx-auto mb-8">
-                <button onclick="showBrands()" class="bg-gray-800 hover:bg-yellow-400 hover:text-black text-white border border-gray-600 px-5 py-2 rounded-full font-bold transition uppercase text-sm">&larr; Kembali ke Pilihan Merk</button>
+                <button onclick="showCategories(currentBrand)" class="bg-gray-800 hover:bg-yellow-400 hover:text-black text-white border border-gray-600 px-5 py-2 rounded-full font-bold transition uppercase text-sm">&larr; Kembali ke Kategori</button>
             </div>
-            <div id="product-list-container" class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="product-list-container" class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5"></div>
         </div>
     </div>
 
     <footer class="bg-black text-gray-500 py-8 border-t-2 border-gray-900 mt-12"><div class="container mx-auto px-4 text-center"><p class="text-sm">&copy; Since 2018 Factory Ban. All Rights Reserved.</p></div></footer>
     <a href="https://wa.me/62811286808" target="_blank" class="wa-float fixed bottom-5 right-5 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl z-50 flex items-center justify-center transition-transform hover:scale-110"><svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
-    <script>
+        <script>
         // ==========================================
-        // DATA OLI (19 PRODUK DUMMY SIAP DIEDIT)
+        // DATA OLI (STRUKTUR: MERK > KATEGORI > PRODUK)
         // ==========================================
         const productData = {
             "Castrol": [
-                { name: "Castrol Edge 0W-40", spec: "Fully Synthetic | 1 Liter", oem: "All Cars (Petrol)", price: "220000", img: "C:\Users\USER\Desktop\factoryweb\IMG-20260424-WA0224.jpg" },
-                { name: "Castrol Edge 5W-30", spec: "Fully Synthetic | 1 Liter", oem: "Asian Cars", price: "210000", img: "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=500&auto=format&fit=crop" },
-                { name: "Castrol Magnatec 5W-30", spec: "Synthetic Tech | 1 Liter", oem: "Honda, Toyota", price: "180000", img: "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=500&auto=format&fit=crop" },
-                { name: "Castrol Magnatec 10W-40", spec: "Semi Synthetic | 1 Liter", oem: "All Cars", price: "140000", img: "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=500&auto=format&fit=crop" },
-                { name: "Castrol GTX 20W-50", spec: "Mineral | 1 Liter", oem: "Older Cars", price: "95000", img: "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=500&auto=format&fit=crop" },
-                { name: "Castrol GTX Diesel 15W-40", spec: "Mineral | 1 Liter", oem: "Diesel Cars", price: "110000", img: "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=500&auto=format&fit=crop" },
-                { name: "Castrol Edge 5W-40 (4L)", spec: "Fully Synthetic | 4 Liter", oem: "European Cars", price: "850000", img: "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=500&auto=format&fit=crop" },
-                { name: "Castrol Magnatec Stop-Start 5W-30", spec: "Synthetic | 1 Liter", oem: "City Cars", price: "190000", img: "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=500&auto=format&fit=crop" },
-                { name: "Castrol GTX Ultraclean 10W-40", spec: "Semi Synthetic | 1 Liter", oem: "All Cars", price: "135000", img: "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=500&auto=format&fit=crop" },
-                { name: "Castrol Edge 0W-20", spec: "Fully Synthetic | 1 Liter", oem: "Honda, Suzuki", price: "230000", img: "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=500&auto=format&fit=crop" },
-                { name: "Castrol Act>evo 4T 20W-50", spec: "Mineral | 1 Liter", oem: "Motorcycle", price: "55000", img: "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=500&auto=format&fit=crop" },
-                { name: "Castrol Power1 10W-40", spec: "Semi Synthetic | 1 Liter", oem: "Motorcycle", price: "80000", img: "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=500&auto=format&fit=crop" },
-                { name: "Castrol Go 4T 20W-40", spec: "Mineral | 1 Liter", oem: "Matic", price: "45000", img: "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=500&auto=format&fit=crop" }
-            ],
-            "Motul": [
-                { name: "Motul 7100 10W-40", spec: "Fully Synthetic | 1 Liter", oem: "All Cars (Petrol)", price: "250000", img: "https://images.unsplash.com/photo-1608613193846-c4a7e9c6d3a1?q=80&w=500&auto=format&fit=crop" },
-                { name: "Motul 300V 5W-40", spec: "Fully Synthetic | 1 Liter", oem: "Sport / Track Day", price: "350000", img: "https://images.unsplash.com/photo-1608613193846-c4a7e9c6d3a1?q=80&w=500&auto=format&fit=crop" }
+                {
+                    name: "EDGE",
+                    icon: "🏎️",
+                    keyword: "Performa Tinggi",
+                    desc: "Untuk mesin yang membutuhkan performa dan perlindungan tinggi.",
+                    products: [
+                        { name: "Castrol EDGE 5W-40 (1L)", spec: "Full Synthetic | 5W-40", oem: "ACEA A3/B4, API SN/CF, BMW LL-01, MB 229.5, Porsche A40", price: "300000", img: "oc-edge.png", note: "Bensin & Diesel*" }
+                    ]
+                },
+                {
+                    name: "MAGNATEC",
+                    icon: "🛡️",
+                    keyword: "Perlindungan Saat Start",
+                    desc: "Melindungi mesin sejak dinyalakan, terutama dalam kondisi stop-go.",
+                    products: [
+                        { name: "MAGNATEC 10W-40 (1L)", spec: "Synthetic Tech | 10W-40", oem: "API SP/CF", price: "140000", img: "oc-1040.png", note: "Bensin & Diesel*" },
+                        
+                        { name: "MAGNATEC SUV 5W-40 (1L)", spec: "Full Synthetic | 5W-40", oem: "API SP, ACEA A3/B4", price: "150000", img: "oc-540.png", note: "Bensin/Diesel*" },
+                        { name: "MAGNATEC 0W-20 (1L)", spec: "Full Synthetic | 0W-20", oem: "API SP/CF, ILSAC GF6, HYSPEC", price: "200000", img: "oc-020.png", note: "Modern/Hybrid" },
+                        { name: "MAGNATEC 5W-30 (1L)", spec: "Full Synthetic | 5W-30", oem: "API SP/CF, ILSAC GF6, HYSPEC", price: "19   0000", img: "oc530.png", note: "Bensin/Diesel*" }
+                    ]
+                },
+                                {
+                    name: "GTX",
+                    icon: "🔧",
+                    keyword: "Mesin Bersih & Tahan Lama",
+                    desc: "Membersihkan endapan dan menjaga mesin tetap bersih lebih lama.",
+                    products: [
+                        { name: "GTX Vecton 15W-40 (1L)", spec: "Mineral | 15W-40", oem: "API SF/CF", price: "115000", img: "oc-vecton.png", note: "Bensin & Diesel*" },
+                        { name: "GTX Diesel 15W-40 (1L)", spec: "Mineral | 15W-40", oem: "API CI-4", price: "100000", img: "oc-gtx1540.png", note: "Diesel" },
+                        
+                        // VARIAN 1L & 3.5L GTX 0W-20
+                        { name: "GTX 0W-20 (1L)", spec: "Full Synthetic | 0W-20", oem: "API SP/CF, ILSAC GF6", price: "140000", img: "oc-gtx020L.png", note: "Bensin" },
+                        { name: "GTX 0W-20 (3.5L)", spec: "Full Synthetic | 0W-20", oem: "API SP/CF, ILSAC GF6", price: "45000", img: "oc-gtx020.png", note: "Bensin", priceUnit: "Harga per Galon" },
+                        
+                        // VARIAN 1L & 3.5L GTX 5W-30
+                        { name: "GTX 5W-30 (1L)", spec: "Synthetic Tech | 5W-30", oem: "API SP/CF, ILSAC GF6", price: "140000", img: "oc-gtx530L.png", note: "Bensin" },
+                        { name: "GTX 5W-30 (3.5L)", spec: "Synthetic Tech | 5W-30", oem: "API SP/CF, ILSAC GF6", price: "450000", img: "oc-gtx530.png", note: "Bensin", priceUnit: "Harga per Galon" }
+                    ]
+                },
+                {
+                    name: "TRANSMAX",
+                    icon: "⚙️",
+                    keyword: "Oli Transmisi",
+                    desc: "Khusus transmisi Otomatis (ATF), CVT, dan Manual.",
+                    products: [
+                        // DENGAN PROMO DISKON
+                        { name: "TRANSMAX ATF DEX/MERC", spec: "ATF Multivehicle", oem: "DEXRON III-H, JASO 1A", price: "125000", img: "oc-atf.png", note: "Matic", promo: "Beli >8L diskon 10K/Liter" },
+                        { name: "TRANSMAX CVT", spec: "CVT Fluid", oem: "NS-1/2/3, TC/FE, J1/J4", price: "175000", img: "oc-cvt.png", note: "CVT" },
+                        { name: "TRANSMAX Manual 80W-90", spec: "Gear Oil | 80W-90", oem: "API GL-4", price: "125000", img: "oc-8090.png", note: "Manual" }
+                    ]
+                }
             ],
             "Shell": [
-                { name: "Shell Helix HX8 5W-40", spec: "Fully Synthetic | 1 Liter", oem: "All Cars (Petrol)", price: "150000", img: "https://images.unsplash.com/photo-1625075800334-8b1b9d6b3c0e?q=80&w=500&auto=format&fit=crop" },
-                { name: "Shell Helix HX7 10W-40", spec: "Semi Synthetic | 1 Liter", oem: "All Cars (Petrol)", price: "120000", img: "https://images.unsplash.com/photo-1625075800334-8b1b9d6b3c0e?q=80&w=500&auto=format&fit=crop" }
+                {
+                    name: "HELIX",
+                    icon: "🛡️",
+                    keyword: "Oli Mesin Shell",
+                    desc: "Perlindungan harian untuk performa maksimal.",
+                    products: [
+                        { name: "Shell Helix Ultra 5W-30 (1L)", spec: "Fully Synthetic | 1L", oem: "API SN", price: "180000", img: "os-530.png", note: "Bensin" },
+                        { name: "Shell Helix HX6 10W-40 (1L)", spec: "Semi Synthetic | 1L", oem: "API SN", price: "110000", img: "os-1040.png", note: "Bensin" }
+                    ]
+                }
             ],
-            "Honda": [
-                { name: "Honda Genuine Oil Ultimate 0W-20", spec: "Fully Synthetic | 1 Liter", oem: "Honda (Factory Fill)", price: "170000", img: "https://images.unsplash.com/photo-1626668893632-6f3a4466d22f?q=80&w=500&auto=format&fit=crop" },
-                { name: "Honda Genuine Oil Semi-Synth 10W-30", spec: "Semi Synthetic | 1 Liter", oem: "Honda (Factory Fill)", price: "110000", img: "https://images.unsplash.com/photo-1626668893632-6f3a4466d22f?q=80&w=500&auto=format&fit=crop" }
+            "Motul": [
+                {
+                    name: "MOTOR OIL",
+                    icon: "🏎️",
+                    keyword: "Performa Tinggi",
+                    desc: "Untuk mesin yang membutuhkan performa tinggi.",
+                    products: [
+                        { name: "Motul H-Tech 100 PLUS 5W-30 (1L)", spec: "Fully Synthetic | 1L", oem: "API SN", price: "200000", img: "om-530.png", note: "Bensin" },
+                        { name: "Motul 5W-40 (1L)", spec: "Fully Synthetic | 1L", oem: "API SN", price: "150000", img: "om-540.png", note: "Sport Diesel" }
+                    ]
+                }
             ]
         };
+
+        let currentBrand = "";
 
         // ==========================================
         // KODE GANTI TAMPILAN
         // ==========================================
-        function showBrand(brandName) {
-            document.getElementById('view-brands').classList.remove('active');
-            document.getElementById('view-products').classList.add('active');
-            document.getElementById('page-title').innerHTML = `Oli <span class="yellow-accent">${brandName}</span>`;
-            document.getElementById('page-subtitle').textContent = `Berikut adalah daftar oli ${brandName} yang tersedia beserta spesifikasi dan harganya.`;
-            renderProducts(brandName);
-        }
         function showBrands() {
-            document.getElementById('view-products').classList.remove('active');
+            document.getElementById('view-categories').classList.remove('active');
             document.getElementById('view-brands').classList.add('active');
             document.getElementById('page-title').innerHTML = `Pilih <span class="yellow-accent">Merk Oli</span>`;
             document.getElementById('page-subtitle').textContent = `Klik salah satu merk di bawah untuk melihat daftar oli, spesifikasi, dan harga.`;
+            window.scrollTo({top: 0, behavior: 'smooth'});
         }
+
+        function showCategories(brandName) {
+            currentBrand = brandName;
+            document.getElementById('view-brands').classList.remove('active');
+            document.getElementById('view-products').classList.remove('active');
+            document.getElementById('view-categories').classList.add('active');
+            
+            document.getElementById('page-title').innerHTML = `Kategori <span class="yellow-accent">${brandName}</span>`;
+            document.getElementById('page-subtitle').textContent = `Pilih kategori oli berdasarkan kebutuhan mesin kendaraanmu.`;
+
+            const disclaimer = document.getElementById('disclaimer-text');
+            if(brandName === 'Castrol') {
+                disclaimer.classList.remove('hidden');
+                disclaimer.innerText = "⚠️ Penting: Pemilihan oli harus sesuai spesifikasi pabrikan. Oli Diesel hanya untuk mesin Diesel.";
+            } else {
+                disclaimer.classList.add('hidden');
+            }
+
+            renderCategories(brandName);
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function showProducts(catIndex) {
+            document.getElementById('view-categories').classList.remove('active');
+            document.getElementById('view-products').classList.add('active');
+            
+            const catData = productData[currentBrand][catIndex];
+            document.getElementById('page-title').innerHTML = `${currentBrand} <span class="yellow-accent">${catData.name}</span>`;
+            document.getElementById('page-subtitle').textContent = catData.keyword + " - " + catData.desc;
+            
+            renderProducts(catData.products);
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
         function formatRupiah(angka) { return 'Rp ' + parseInt(angka).toLocaleString('id-ID'); }
-        function renderProducts(brandName) {
+
+        function renderCategories(brandName) {
+            const container = document.getElementById('category-list-container');
+            container.innerHTML = ''; 
+            let categories = productData[brandName] || [];
+            
+            categories.forEach((cat, index) => {
+                const card = `
+                    <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 text-center cursor-pointer hover:border-yellow-400 transition-all flex flex-col items-center justify-center group" onclick="showProducts(${index})">
+                        <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">${cat.icon}</div>
+                        <h3 class="text-xl font-bold text-white mb-1 uppercase">${cat.name}</h3>
+                        <p class="text-xs text-yellow-400 font-bold mb-3 uppercase">${cat.keyword}</p>
+                        <p class="text-xs text-gray-400">${cat.desc}</p>
+                    </div>`;
+                container.innerHTML += card;
+            });
+        }
+
+                        function renderProducts(products) {
             const container = document.getElementById('product-list-container');
             container.innerHTML = ''; 
-            let products = productData[brandName] || [];
+            
             products.forEach(prod => {
+                // Cek kalau ada promo
+                const promoBadge = prod.promo ? `
+                    <div class="bg-green-500 text-white text-[9px] font-bold uppercase px-2 py-1 rounded-md mb-2 flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        ${prod.promo}
+                    </div>` : '';
+
                 const card = `
-                    <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-yellow-400 transition flex flex-col md:flex-row">
-                        <img src="${prod.img}" alt="${prod.name}" class="w-full md:w-1/3 h-48 object-cover">
-                        <div class="p-6 flex-grow flex flex-col">
-                            <h3 class="text-xl font-bold text-white mb-1">${prod.name}</h3>
-                            <p class="text-sm text-yellow-400 font-bold mb-1">Spec: ${prod.spec}</p>
-                            <p class="text-sm text-gray-400 mb-1"><span class="font-bold text-gray-300">Cocok untuk:</span> ${prod.oem}</p>
-                            <div class="mt-auto pt-4 border-t border-gray-800 flex justify-between items-center">
-                                <span class="text-2xl font-bold text-white">${formatRupiah(prod.price)}</span>
-                                <a href="https://wa.me/62811286808?text=Halo%20Factory%20Ban,%20saya%20mau%20pesan%20oli%20${prod.name}" target="_blank" class="bg-yellow-400 hover:bg-yellow-300 text-black px-4 py-2 rounded font-bold text-sm uppercase transition">Pesan</a>
+                    <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden hover:border-yellow-400 transition-all flex flex-col group">
+                        <div class="w-full aspect-square overflow-hidden bg-black relative">
+                            <img src="${prod.img}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                            <span class="absolute top-2 right-2 bg-gray-800/80 text-[9px] text-white px-2 py-1 rounded-full uppercase font-bold border border-gray-700">${prod.note}</span>
+                        </div>
+                        <div class="p-2.5 md:p-4 flex flex-col flex-grow">
+                            <h3 class="text-[11px] md:text-sm font-bold text-white mb-1 leading-tight line-clamp-2">${prod.name}</h3>
+                            <p class="text-[10px] md:text-xs text-yellow-400 font-bold mb-2">${prod.spec}</p>
+                            
+                            ${promoBadge}
+
+                            <details class="mb-2">
+                                <summary class="text-[9px] text-gray-400 hover:text-yellow-400 inline-flex items-center gap-1">
+                                    Lihat Spesifikasi <span class="text-[8px]">▼</span>
+                                </summary>
+                                <p class="text-[9px] text-gray-500 mt-1 leading-relaxed">${prod.oem}</p>
+                            </details>
+
+                            <div class="mt-auto pt-2 border-t border-gray-800 flex flex-col gap-1.5">
+                                <!-- KETERANGAN HARGA DI SINI -->
+                                <div>
+                                    <span class="text-sm md:text-lg font-bold text-white block leading-none">${formatRupiah(prod.price)}</span>
+                                    <span class="text-[9px] text-gray-400 uppercase font-bold">${prod.priceUnit || 'Harga per Liter'}</span>
+                                </div>
+                                <a href="https://wa.me/62811286808?text=Halo%20Factory%20Ban,%20saya%20mau%20pesan%20oli%20${prod.name}" target="_blank" class="bg-yellow-400 hover:bg-yellow-300 text-black px-2 py-1.5 md:px-3 md:py-2 rounded-lg font-bold text-[10px] md:text-xs uppercase transition text-center mt-1">Pesan</a>
                             </div>
                         </div>
                     </div>`;
