@@ -62,7 +62,7 @@
         .filter-btn.active { background: #Facc15; color: black; border-color: #Facc15; }
     </style>
 </head>
-<body class="bg-black text-white">
+<body class="bg-black text-white overflow-x-hidden">
 
     <!-- Navbar -->
     <nav class="bg-black text-white sticky top-0 z-50 shadow-lg border-b-2 border-yellow-400">
@@ -86,11 +86,11 @@
         
         <!-- TAMPILAN 1: PILIH MERK -->
         <div id="view-brands" class="view-section active">
-                                                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto">
                 <!-- DUNLOP -->
                 <div class="flex flex-col items-center cursor-pointer group" onclick="showBrand('dunlop')">
                     <!-- KOTAK LOGO (Ukuran 160x160px / h-40 w-40) -->
-                    <div class="w-40 h-40 border border-gray-700 rounded-2xl overflow-hidden bg-[#111827] mb-3 group-hover:border-yellow-400 transition-all">
+                    <div class="w-full max-w-[140px] aspect-square border border-gray-700 rounded-2xl overflow-hidden bg-[#111827] mb-3 group-hover:border-yellow-400 transition-all">
                         <img src="logo-dunlop.png" alt="Dunlop" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
                     </div>
                     <span class="bg-yellow-400 text-black px-3 py-1 rounded-full text-[10px] font-bold uppercase">Authorized Dealer</span>
@@ -98,21 +98,21 @@
                 
                 <!-- FALKEN -->
                 <div class="flex flex-col items-center cursor-pointer group" onclick="showBrand('falken')">
-                    <div class="w-40 h-40 border border-gray-700 rounded-2xl overflow-hidden bg-[#111827] mb-3 group-hover:border-yellow-400 transition-all">
+                    <div class="w-full max-w-[140px] aspect-square border border-gray-700 rounded-2xl overflow-hidden bg-[#111827] mb-3 group-hover:border-yellow-400 transition-all">
                         <img src="logo-falken.png" alt="Falken" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
                     </div>
                 </div>
                 
                 <!-- BRIDGESTONE -->
                 <div class="flex flex-col items-center cursor-pointer group" onclick="showBrand('bridgestone')">
-                    <div class="w-40 h-40 border border-gray-700 rounded-2xl overflow-hidden bg-[#111827] mb-3 group-hover:border-yellow-400 transition-all">
+                    <div class="w-full max-w-[140px] aspect-square border border-gray-700 rounded-2xl overflow-hidden bg-[#111827] mb-3 group-hover:border-yellow-400 transition-all">
                         <img src="logo-bridgestone.png" alt="Bridgestone" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
                     </div>
                 </div>
                 
                 <!-- MICHELIN -->
                 <div class="flex flex-col items-center cursor-pointer group" onclick="showBrand('michelin')">
-                    <div class="w-40 h-40 border border-gray-700 rounded-2xl overflow-hidden bg-[#111827] mb-3 group-hover:border-yellow-400 transition-all">
+                    <div class="w-full max-w-[140px] aspect-square border border-gray-700 rounded-2xl overflow-hidden bg-[#111827] mb-3 group-hover:border-yellow-400 transition-all">
                         <img src="logo-michelin.png" alt="Michelin" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
                     </div>
                 </div>
@@ -122,7 +122,7 @@
             <div class="max-w-5xl mx-auto mt-16 bg-gray-900 border-2 border-gray-700 rounded-xl p-6 md:p-8 shadow-2xl">
                 <h3 class="text-xl md:text-2xl font-bold mb-6 text-center uppercase">Rincian <span class="yellow-accent">Garansi</span> Factory Ban</h3>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[600px]">
+                    <table class="w-full text-left border-collapse min-w-[500px]">
                         <thead>
                             <tr class="border-b-2 border-yellow-400">
                                 <th class="p-3 text-yellow-400 uppercase text-sm font-bold w-1/4">Produk / Layanan</th>
@@ -178,7 +178,7 @@
             </div>
 
             <div id="search-bar-container" class="max-w-6xl mx-auto bg-gray-900 border-2 border-gray-700 rounded-xl p-6 mb-10 shadow-2xl">
-                <div class="flex justify-center gap-4 mb-6">
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-6">
                     <button class="tab-btn active bg-gray-800 text-white border border-gray-700 px-6 py-2 rounded-full font-bold text-sm uppercase transition" onclick="switchTab('ukuran', this)">Berdasarkan Ukuran</button>
                     <button class="tab-btn bg-gray-800 text-white border border-gray-700 px-6 py-2 rounded-full font-bold text-sm uppercase transition" onclick="switchTab('oem', this)">Berdasarkan Mobil (OEM)</button>
                 </div>
@@ -958,14 +958,21 @@
                 const sizeDisplay = tire.customName ? tire.customName : `${tire.width}/${tire.profile} R${tire.rim}`;
                 const waSize = tire.customName ? encodeURIComponent(tire.customName) : `${tire.width}/${tire.profile}/R${tire.rim}`;
                 
-                sizesHtml += `
-                    <tr class="border-b border-gray-700 align-top hover:bg-gray-800/50 transition">
-                        <td class="p-3 font-bold text-white whitespace-nowrap">${sizeDisplay}</td>
-                        <td class="p-3 text-gray-400 whitespace-nowrap">${loadText}</td>
-                        <td class="p-3 text-gray-400">${oemText}</td>
-                        <td class="p-3 font-bold text-white whitespace-nowrap">${formatRupiah(tire.price)}</td>
-                        <td class="p-3 text-center"><a href="https://wa.me/62811286808?text=Halo%20Factory%20Ban,%20saya%20mau%20pesan%20ban%20${model.name}%20ukuran%20${waSize}" target="_blank" class="bg-yellow-400 hover:bg-yellow-300 text-black px-3 py-1 rounded font-bold text-xs uppercase transition whitespace-nowrap">Pesan</a></td>
-                    </tr>
+                                sizesHtml += `
+                    <div class="bg-gray-800/50 border border-gray-700 rounded-xl p-4 mb-3 flex flex-col gap-2">
+                        <div class="flex justify-between items-start gap-2 flex-col sm:flex-row">
+                            <div>
+                                <span class="block text-yellow-400 text-lg font-bold">${sizeDisplay}</span>
+                                <span class="block text-xs text-gray-400">Load Index: ${loadText}</span>
+                            </div>
+                            <span class="text-white font-bold text-lg whitespace-nowrap">${formatRupiah(tire.price)}</span>
+                        </div>
+                        <div class="text-xs text-gray-400 mt-1 border-t border-gray-700 pt-2">
+                            <span class="font-bold text-gray-300 block mb-1">Mobil OEM / Cocok Untuk:</span> 
+                            ${oemText}
+                        </div>
+                        <a href="https://wa.me/62811286808?text=Halo%20Factory%20Ban,%20saya%20mau%20pesan%20ban%20${model.name}%20ukuran%20${waSize}" target="_blank" class="bg-yellow-400 hover:bg-yellow-300 text-black px-3 py-2 rounded-lg font-bold text-sm uppercase transition text-center mt-2">Pesan Ban Ini</a>
+                    </div>
                 `;
             });
 
@@ -983,7 +990,7 @@
             container.innerHTML = `
                 <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden shadow-2xl mb-8">
                     <div class="grid grid-cols-1 md:grid-cols-2">
-                        <div class="flex items-center justify-center p-8 rounded-3xl bg-[radial-gradient(circle_at_center,_#374151_0%,_#1f2937_100%)]">
+                        <div class="flex items-center justify-center p-4 md:p-8 rounded-3xl bg-[radial-gradient(circle_at_center,_#374151_0%,_#1f2937_100%)]">
     <img src="${model.img || 'https://images.unsplash.com/photo-1602551258130-30b89c4d80d6?q=80&w=500&auto=format&fit=crop'}" alt="${model.name}" class="w-auto max-h-72 object-contain transition duration-500 hover:scale-110 drop-shadow-[0_20px_30px_rgba(0,0,0,0.8)]">
 </div>
                         <div class="p-8 flex flex-col justify-center">
@@ -1015,19 +1022,10 @@
                     </div>
                 </div>
 
-                <div id="sizes-table" class="w-full bg-gray-900 border border-gray-800 rounded-xl p-6 shadow-lg">
+                                <div id="sizes-table" class="w-full bg-gray-900 border border-gray-800 rounded-xl p-4 md:p-6 shadow-lg">
                     <h2 class="text-xl md:text-2xl font-bold mb-4 text-white uppercase">Daftar Ukuran & Harga</h2>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[600px]">
-                            <thead><tr class="border-b-2 border-yellow-400">
-                                <th class="p-3 text-yellow-400 uppercase text-xs font-bold">Ukuran Ban</th>
-                                <th class="p-3 text-yellow-400 uppercase text-xs font-bold">Load Index / Speed</th>
-                                <th class="p-3 text-yellow-400 uppercase text-xs font-bold">Mobil OEM / Cocok Untuk</th>
-                                <th class="p-3 text-yellow-400 uppercase text-xs font-bold">Harga</th>
-                                <th class="p-3 text-yellow-400 uppercase text-xs font-bold text-center">Aksi</th>
-                            </tr></thead>
-                            <tbody class="text-gray-300 text-sm">${sizesHtml}</tbody>
-                        </table>
+                    <div class="flex flex-col gap-3">
+                        ${sizesHtml}
                     </div>
                 </div>
             `;
