@@ -23,33 +23,95 @@
         .dropdown-card:hover span { color: black; }
         .anim-icon { font-size: 28px; animation: bounce 1.5s infinite; }
         @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    </style>
+        <style>
+        body { font-family: 'Roboto', sans-serif; }
+        h1, h2, h3, .font-heading { font-family: 'Oswald', sans-serif; }
+        .yellow-accent { color: #Facc15; }
+        .bg-yellow-accent { background-color: #Facc15; }
+        .slide { position: absolute; inset: 0; ... }
+        .slide.active { opacity: 1; z-index: 2; }
+        @keyframes pulse-wa { ... }
+        .wa-float { animation: pulse-wa 2s infinite; }
+        .bubble-btn { display: flex; ... }
+        .bubble-btn:hover { border-color: #Facc15; ... }
+        .dropdown-card { display: flex; ... }
+        .dropdown-card:hover { background: #Facc15; ... }
+        .dropdown-card:hover span { color: black; }
+        .anim-icon { font-size: 28px; animation: bounce 1.5s infinite; }
+
+        /* === KODE BARU YANG KAMU PASTE DI BAWAH SINI === */
+        .img-icon {
+            width: 60px; 
+            height: 60px; 
+            object-fit: contain; 
+            animation: bounce 1.5s infinite;
+            transition: transform 0.3s ease;
+        }
+        .dropdown-card:hover .img-icon {
+            animation-play-state: paused;
+            transform: scale(1.15);
+        }
+
+        @keyframes bounce { 
+            0%, 100% { transform: translateY(0); } 
+            50% { transform: translateY(-8px); } 
+        }
+        /* =============================================== */
+
+    </style></style>
 </head>
 <body class="bg-black text-white">
 
-    <!-- Navbar -->
-    <nav class="bg-black text-white sticky top-0 z-50 shadow-lg border-b-2 border-yellow-400 relative">
-        <div class="container mx-auto px-4 py-4 flex flex-col items-center">
-            <a href="index.html" class="flex flex-col items-center leading-none mb-4">
-                <span class="text-2xl md:text-3xl font-bold tracking-tight font-heading">
-                    <span class="text-white">FACTORY</span> <span class="yellow-accent">BAN</span>
-                </span>
-                <span class="text-[10px] tracking-widest text-gray-400 font-semibold mt-1">AUTHORIZED DUNLOP DEALER</span>
-            </a>
-            <div class="flex gap-3 md:gap-5 relative items-center">
-                <a href="#home" class="bubble-btn">Beranda</a>
-                <button id="produk-btn" class="bubble-btn">Produk <span class="text-xs mt-1">&#9660;</span></button>
-                <a href="#contact" class="bubble-btn bg-yellow-400 text-black border-yellow-400 hover:bg-white hover:text-black">Booking</a>
-                <div id="produk-dropdown" class="hidden absolute top-full mt-3 left-1/2 -translate-x-1/2 bg-gray-900 p-4 rounded-2xl shadow-2xl border-2 border-yellow-400 z-50">
-                    <div class="flex gap-4">
-                        <a href="ban.html" class="dropdown-card"><div class="anim-icon">🛞</div><span class="text-xs mt-2 font-bold text-white">Ban</span></a>
-                        <a href="oli.html" class="dropdown-card"><div class="anim-icon">🛢️</div><span class="text-xs mt-2 font-bold text-white">Oli</span></a>
-                        <a href="rem.html" class="dropdown-card"><div class="anim-icon">🛑</div><span class="text-xs mt-2 font-bold text-white">Rem</span></a>
-                    </div>
+        <nav class="bg-black text-white z-50 shadow-lg border-b-2 border-yellow-400 relative">
+    <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        
+        <!-- BAGIAN KIRI: LOGO & KONTAK (LAYOUT BARU) -->
+        <div class="flex flex-col items-start leading-none w-full md:w-auto">
+            <h1 class="font-heading uppercase leading-none" style="font-size: 16vw; letter-spacing: 2px;">
+                <a href="index.html" class="block">
+                    <span class="text-white block
+                    
+                    " style="font-weight: 900;">FACTORY</span>
+                    <span class="text-[#f4c542] block mt-1" style="font-weight: 900;">BAN</span>
+                </a>
+            </h1>
+
+            <span class="text-[10px] tracking-widest text-gray-400 font-semibold mt-2">AUTHORIZED DUNLOP DEALER</span>
+            
+            <div class="flex items-center gap-3 pb-2 border-b border-[#f4c542]/50 w-full md:w-auto mt-2">
+                <a href="tel:08112868080" class="flex items-center gap-3">
+                    <span class="bg-[#f4c542] text-black w-8 h-8 rounded-full flex items-center justify-center text-sm">📞</span>
+                    <span class="text-white font-bold text-lg tracking-wider">0811 2868 08</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- BAGIAN KANAN: TOMBOL MENU (TETAP PAKAI BUBBLE BTN LAMA) -->
+        <div class="flex gap-3 md:gap-5 relative items-center">
+            <a href="#home" class="bubble-btn">Beranda</a>
+            <button id="produk-btn" class="bubble-btn">Produk <span class="text-xs mt-1">&#9660;</span></button>
+            <a href="#contact" class="bubble-btn bg-yellow-400 text-black border-yellow-400 hover:bg-white hover:text-black">Booking</a>
+            
+            <div id="produk-dropdown" class="hidden absolute top-full mt-3 right-0 bg-gray-900 p-4 rounded-2xl shadow-2xl border-2 border-yellow-400 z-50 w-max">
+                <div class="flex gap-4">
+                    <a href="ban.html" class="dropdown-card">
+                        <img src="ikon-ban.png" alt="Ikon Ban" class="img-icon">
+                        <span>Ban</span>
+                    </a>
+                    <a href="oli.html" class="dropdown-card">
+                        <img src="ikon-oli.png" alt="Ikon Oli" class="img-icon">
+                        <span>Oli</span>
+                    </a>
+                    <a href="rem.html" class="dropdown-card">
+                        <img src="ikon-rem.png" alt="Ikon Rem" class="img-icon">
+                        <span>Rem</span>
+                    </a>
                 </div>
             </div>
         </div>
-    </nav>
+
+    </div>
+</nav>
 
     <!-- Hero Section -->
     <header id="home" class="relative text-white h-[85vh] flex items-center overflow-hidden">
@@ -128,7 +190,9 @@
     </section>
     <footer class="bg-black text-gray-500 py-8 border-t-2 border-gray-900">
         <div class="container mx-auto px-4 md:px-6 text-center">
-            <a href="#" class="flex flex-col leading-none mb-3 items-center"><span class="text-xl md:text-2xl font-bold tracking-tight font-heading"><span class="text-white">FACTORY</span> <span class="yellow-accent">BAN</span></span><span class="text-[9px] tracking-widest text-gray-500 font-semibold mt-1">AUTHORIZED DUNLOP DEALER</span></a>
+            <a href="#" class="flex flex-col leading-none mb-3 items-center"><span class="text-xl md:text-2xl font-bold tracking-tight font-heading"><span class="text-white">FACTORY</span> <span class="yellow-accent">BAN</span></span>                <span class="text-4xl md:text-5xl tracking-wide font-heading" style="font-family: 'Anton', sans-serif; line-height: 1;">
+                    <span class="text-white">FACTORY</span> <span class="yellow-accent">BAN</span>
+                </span></a>
             <p class="text-sm">&copy; 2018 Factory Ban. All Rights Reserved.</p>
         </div>
     </footer>
